@@ -1,0 +1,67 @@
+
+media:
+  input: media
+  output: /media
+
+content:
+  - name: site
+    label: Datos de la radio
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: title
+        label: Nombre de la radio
+        type: string
+      - name: slogan
+        label: Eslogan
+        type: string
+      - name: description
+        label: Descripción
+        type: text
+      - name: hero_image
+        label: Imagen principal
+        type: image
+      - name: streaming_url
+        label: Enlace de emisión
+        type: string
+
+  - name: noticias
+    label: Noticias
+    type: collection
+    path: content/noticias
+    filename: "{primary}.json"
+    format: json
+    fields:
+      - name: title
+        label: Título
+        type: string
+      - name: date
+        label: Fecha
+        type: date
+      - name: image
+        label: Fotografía
+        type: image
+      - name: body
+        label: Noticia
+        type: rich-text
+
+  - name: programacion
+    label: Programación
+    type: collection
+    path: content/programacion
+    filename: "{primary}.json"
+    format: json
+    fields:
+      - name: title
+        label: Nombre del programa
+        type: string
+      - name: presenter
+        label: Presentador
+        type: string
+      - name: schedule
+        label: Horario
+        type: string
+      - name: description
+        label: Descripción
+        type: text
